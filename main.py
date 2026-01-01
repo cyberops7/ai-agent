@@ -52,8 +52,9 @@ def main():
             
             function_results: list[types.Part] = []
             for function_call in response.function_calls:
-                # print(f"Calling function: {function_call.name}({function_call.args})")
-                function_call_result = call_function(function_call)
+                if args.verbose:
+                    print(f"Calling function: {function_call.name}({function_call.args})")
+                function_call_result = call_function(function_call, debug=args.verbose)
 
                 if not function_call_result.parts:
                     raise Exception("Function call returned empty parts")

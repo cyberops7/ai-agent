@@ -26,12 +26,12 @@ function_map: dict[str, Callable[..., Any]] = {
 
 
 def call_function(function_call: types.FunctionCall, debug: bool = False):
-    if debug:
-        print(f"Calling function: {function_call.name}({function_call.args})")
-    else:
-        print(f" - Calling function: {function_call.name}")
-
     function_name = function_call.name or ""
+    
+    if debug:
+        print(f"Calling function: {function_name}({function_call.args})")
+    else:
+        print(f" - Calling function: {function_name}")
 
     if not function_map.get(function_name):
         return types.Content(
@@ -44,6 +44,8 @@ def call_function(function_call: types.FunctionCall, debug: bool = False):
             ],
         )
     args = dict(function_call.args) if function_call.args else {}
+    if debug:
+        args["debug"] = debug
     # args["working_directory"] = "./calculator"
     args["working_directory"] = "./"
 
