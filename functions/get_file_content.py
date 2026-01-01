@@ -20,21 +20,24 @@ schema_get_file_content = types.FunctionDeclaration(
 )
 
 
-def get_file_content(working_directory: str, file_path: str) -> str:
+def get_file_content(working_directory: str, file_path: str, debug: bool = False) -> str:
     working_dir_abs = os.path.abspath(working_directory)
     file_path_abs = os.path.normpath(os.path.join(working_dir_abs, file_path))
 
-    # print(f"working_dir_abs: {working_dir_abs}")
-    # print(f"file_path_abs: {file_path_abs}")
+    if debug:
+        print(f"working_dir_abs: {working_dir_abs}")
+        print(f"file_path_abs: {file_path_abs}")
 
     if not os.path.isfile(file_path_abs):
         msg = f"Error: File not found or is not a regular file: {file_path}"
-        print(msg)
+        if debug:
+            print(msg)
         return msg
 
     if not os.path.commonpath([working_dir_abs, file_path_abs]) == working_dir_abs:
         msg = f'Error: Cannot read "{file_path}" as it is outside the permitted working directory'
-        print(msg)
+        if debug:
+            print(msg)
         return msg
 
     with open(file_path_abs, "r") as f:
@@ -43,5 +46,6 @@ def get_file_content(working_directory: str, file_path: str) -> str:
         if f.read(1):
             content += f'[...File "{file_path}" truncated at {MAX_CHARS} characters]'
 
-    # print(content)
+    if debug:
+        print(content)
     return content

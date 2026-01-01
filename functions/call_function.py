@@ -25,8 +25,8 @@ function_map: dict[str, Callable[..., Any]] = {
 }
 
 
-def call_function(function_call: types.FunctionCall, verbose: bool = False):
-    if verbose:
+def call_function(function_call: types.FunctionCall, debug: bool = False):
+    if debug:
         print(f"Calling function: {function_call.name}({function_call.args})")
     else:
         print(f" - Calling function: {function_call.name}")
@@ -44,7 +44,8 @@ def call_function(function_call: types.FunctionCall, verbose: bool = False):
             ],
         )
     args = dict(function_call.args) if function_call.args else {}
-    args["working_directory"] = "./calculator"
+    # args["working_directory"] = "./calculator"
+    args["working_directory"] = "./"
 
     function_result = function_map[function_name](**args)
 

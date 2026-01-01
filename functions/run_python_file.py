@@ -24,27 +24,31 @@ schema_run_python_file = types.FunctionDeclaration(
 )
 
 
-def run_python_file(working_directory: str, file_path: str, args: list[str] = []):
+def run_python_file(working_directory: str, file_path: str, args: list[str] = [], debug: bool = False):
     try:
         working_dir_abs = os.path.abspath(working_directory)
         file_path_abs = os.path.normpath(os.path.join(working_dir_abs, file_path))
 
-        # print(f"working_dir_abs: {working_dir_abs}")
-        # print(f"file_path_abs: {file_path_abs}")
+        if debug:
+            print(f"working_dir_abs: {working_dir_abs}")
+            print(f"file_path_abs: {file_path_abs}")
 
         if not os.path.isfile(file_path_abs):
             msg = f'Error: "{file_path}" does not exist or is not a regular file'
-            print(msg)
+            if debug:
+                print(msg)
             return msg
 
         if not os.path.commonpath([working_dir_abs, file_path_abs]) == working_dir_abs:
             msg = f'Error: Cannot execute "{file_path}" as it is outside the permitted working directory'
-            print(msg)
+            if debug:
+                print(msg)
             return msg
 
         if not os.path.splitext(file_path)[1] == ".py":
             msg = f'Error: "{file_path}" is not a Python file'
-            print(msg)
+            if debug:
+                print(msg)
             return msg
 
         command: list[str] = ["python", file_path_abs]
@@ -70,5 +74,6 @@ def run_python_file(working_directory: str, file_path: str, args: list[str] = []
     except Exception as e:
         output = f"Error: executing Python file: {e}"
 
-    # print(output)
+    if debug:
+        print(output)
     return output
