@@ -18,6 +18,10 @@ schema_run_python_file = types.FunctionDeclaration(
                 description="Optional - additional arguments to pass to the Python file",
                 items=types.Schema(type=types.Type.STRING),
             ),
+            "debug": types.Schema(
+                type=types.Type.BOOLEAN,
+                description="Optional - enable debug logging for the function",
+            ),
         },
         required=["file_path"],
     ),

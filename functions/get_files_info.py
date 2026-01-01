@@ -12,6 +12,10 @@ schema_get_files_info = types.FunctionDeclaration(
                 type=types.Type.STRING,
                 description="Directory path to list files from, relative to the working directory (default is the working directory itself)",
             ),
+            "debug": types.Schema(
+                type=types.Type.BOOLEAN,
+                description="Optional - enable debug logging for the function",
+            ),
         },
         required=["directory"],
     ),

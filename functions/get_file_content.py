@@ -14,6 +14,10 @@ schema_get_file_content = types.FunctionDeclaration(
                 type=types.Type.STRING,
                 description="The file path and name, relative to the working directory (default is the working directory itself)",
             ),
+            "debug": types.Schema(
+                type=types.Type.BOOLEAN,
+                description="Optional - enable debug logging for the function",
+            ),
         },
         required=["file_path"],
     ),

@@ -16,6 +16,10 @@ schema_write_file = types.FunctionDeclaration(
                 type=types.Type.STRING,
                 description="The content to write (not append) to the file",
             ),
+            "debug": types.Schema(
+                type=types.Type.BOOLEAN,
+                description="Optional - enable debug logging for the function",
+            ),
         },
         required=["file_path", "content"],
     ),
